@@ -48,3 +48,42 @@ form.addEventListener('submit', async event => {
     button.disabled = false;
   }
 });
+
+// Menu filter
+const cards = document.querySelectorAll('article');
+const filters = document.querySelectorAll('[data-filter]');
+filters.forEach(button => button.addEventListener('click', () => {
+  filters.forEach(b => b.setAttribute('aria-pressed', b === button));
+  cards.forEach(card => card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter);
+}));
+
+// Dish details sheet
+const sheet = document.getElementById('sheet');
+const open = card => {
+  document.getElementById('sheet-body').replaceChildren(...[...card.children].map(el => el.cloneNode(true)));
+  sheet.showModal();
+};
+cards.forEach(card => {
+  card.addEventListener('click', () => open(card));
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(card); }
+  });
+});
+sheet.addEventListener('click', e => {
+  if (e.target === sheet || e.target.closest('.close')) sheet.close();
+});
+
+// Fade sections in while scrolling
+if ('IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('shown'); reveal.unobserve(entry.target); }
+  }), { threshold: 0.08 });
+  document.querySelectorAll('section:not(.hero)').forEach(s => { s.classList.add('reveal'); reveal.observe(s); });
+
+  // Highlight the current section in the navbar
+  const spy = new IntersectionObserver(entries => entries.forEach(entry => {
+    const link = document.querySelector(`.nav nav a[href="#${entry.target.id}"]`);
+    link?.classList.toggle('active', entry.isIntersecting);
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+}
