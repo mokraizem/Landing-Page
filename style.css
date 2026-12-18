@@ -1,5 +1,5 @@
 :root{--paper:#f6f4ef;--ink:#20231f;--muted:#777b72;--line:#dcded6;--accent:#b7c96b;--deep:#26352c;--card:#eeeee7;--white:#fff;--shadow:0 24px 70px #20231f12;color-scheme:light}
-:root[data-theme=dark]{--paper:#171b18;--ink:#f2f1e9;--muted:#a8afa4;--line:#39423b;--accent:#c3d77b;--deep:#d9e4d0;--card:#222923;--white:#202722;--shadow:0 24px 70px #0004;color-scheme:dark}
+:root[data-theme=dark]{--paper:#171b18;--ink:#f2f1e9;--muted:#a8afa4;--line:#39423b;--accent:#c3d77b;--deep:#25352d;--card:#222923;--white:#202722;--shadow:0 24px 70px #0004;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{background:var(--paper);color:var(--ink);font-family:"DM Sans","Manrope",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .3s,color .3s}
@@ -154,3 +154,79 @@ html[lang=ar] .contact-form select{background-position:17px 50%,12px 50%}
 .site-header .theme-button svg{stroke:currentColor}
 .creator{flex-wrap:wrap}
 @media(max-width:650px){.site-header{gap:8px}.main-nav{gap:clamp(8px,2vw,14px)}.main-nav a{font-size:9px}}
+
+}
+/* Final responsive layout, compact footer and consistent light/dark navigation */
+.site-header{background:#26352c;color:#f4f2e9}
+.site-header .brand small{color:#a9b0a7}
+.site-header .main-nav a{color:#d2d8d0}
+.site-header .main-nav a:hover{color:#fff}
+.site-header .tool-button{color:#f4f2e9;border-color:#ffffff45;background:#ffffff0b}
+.site-header .tool-button:hover{background:#ffffff1b}
+:root[data-theme=dark] .site-header{background:#101b16;color:#f3f0e8;box-shadow:0 8px 28px #0006;border-bottom-color:#ffffff12}
+:root[data-theme=dark] .site-header .brand small{color:#a6b2a8}
+:root[data-theme=dark] .site-header .main-nav a{color:#c0ccc2}
+:root[data-theme=dark] .site-header .main-nav a:hover{color:#fff}
+:root[data-theme=dark] .site-header .tool-button{color:#f3f0e8;border-color:#718176;background:#ffffff08}
+:root[data-theme=dark] .site-header .tool-button:hover{background:#ffffff18;border-color:#a6b5a9}
+.menu-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 22px}
+.dish-photo{height:clamp(190px,22vw,270px)}
+.site-footer{background:#202b24;color:#f4f2e9;padding:17px clamp(18px,5vw,70px)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding:0;border:0;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:38px;font-size:8px;letter-spacing:.08em;color:#a9b0a7}
+.footer-copy{white-space:nowrap}
+.creator{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap;font-size:10px;letter-spacing:0}
+.creator strong{font-size:10px;color:#f4f2e9;font-weight:600}
+.creator .creator-contact{display:inline-flex;align-items:center;gap:7px;color:#d7ddd5;white-space:nowrap}
+.creator .creator-contact:hover{color:#fff}
+.creator .creator-contact svg{width:14px;height:14px;stroke:var(--accent)}
+.back-top{display:none!important}
+@media(max-width:950px){
+  .site-header{padding-inline:20px;gap:14px}
+  .main-nav{gap:clamp(12px,2vw,22px)}
+  .main-nav a{font-size:10px}
+  .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}
+  .dish-photo{height:clamp(190px,30vw,260px)}
+  .footer-bottom{align-items:flex-start;flex-direction:column;gap:10px}
+  .creator{justify-content:flex-start;gap:12px}
+}
+@media(max-width:650px){
+  html{scroll-padding-top:112px}
+  .site-header{height:auto;min-height:0;padding:10px 14px 9px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px}
+  .brand{font-size:12px;gap:8px}
+  .brand-mark{width:30px;height:30px;font-size:18px}
+  .brand small{font-size:6px}
+  .header-tools{gap:5px}
+  .tool-button{height:30px;min-width:30px;padding:0 8px}
+  .main-nav{order:3;width:100%;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid #ffffff20}
+  .main-nav a{font-size:10px;white-space:nowrap}
+  .hero{grid-template-columns:1fr;padding:42px 20px 54px}
+  .hero-copy{padding:0}
+  .hero h1{font-size:clamp(46px,13vw,68px)}
+  .hero-visual{min-height:300px;margin-top:28px}
+  .hero-index{display:none}
+  .section-wrap{padding-left:20px;padding-right:20px}
+  .story-layout,.section-heading,.moments-layout,.contact-layout{grid-template-columns:1fr;gap:26px}
+  .story-layout{margin-top:28px}
+  .story-image{height:280px;margin-top:30px}
+  .section-heading{align-items:start;margin-top:26px}
+  .menu-grid{grid-template-columns:1fr;gap:28px}
+  .dish-photo{height:clamp(220px,68vw,340px)}
+  .dish-info h3{font-size:16px}
+  .moments-photos{height:330px;margin-top:8px}
+  .contact-layout{margin-top:30px}
+  .contact-form{padding:20px;gap:16px}
+  .form-row{grid-template-columns:1fr;gap:16px}
+  .site-footer{padding:15px 18px}
+  .footer-bottom{gap:10px}
+  .creator{display:grid;grid-template-columns:1fr;gap:9px;width:100%}
+  .creator .creator-contact{font-size:10px}
+  .footer-copy{font-size:8px}
+}
+@media(max-width:360px){
+  .site-header{padding-inline:10px}
+  .brand{font-size:10px}
+  .brand small{letter-spacing:.12em}
+  .main-nav{gap:5px}
+  .main-nav a{font-size:9px}
+  .tool-button{min-width:28px;height:28px}
+}
