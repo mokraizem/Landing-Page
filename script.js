@@ -32,12 +32,13 @@ if (langButton) {
 }
 
 function setTheme(theme) {
-  root.dataset.theme = theme === "light" ? "light" : "dark";
+  if (theme === "dark") root.dataset.theme = "dark";
+  else delete root.dataset.theme;
   if (themeButton) themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
   try { localStorage.setItem("theme", theme); } catch (error) {}
 }
-let initialTheme = "dark";
-try { initialTheme = localStorage.getItem("theme") === "light" ? "light" : "dark"; } catch (error) {}
+let initialTheme = "light";
+try { initialTheme = localStorage.getItem("theme") === "dark" ? "dark" : "light"; } catch (error) {}
 setTheme(initialTheme);
 if (themeButton) {
   themeButton.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
