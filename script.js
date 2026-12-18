@@ -38,12 +38,18 @@ form.addEventListener('submit', async event => {
       headers: { Accept: 'application/json' },
       body: new FormData(form)
     });
-    const result = await response.json();
-    if (!result.success) throw new Error();
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) {
+      // Show the real reason from Web3Forms so problems can be diagnosed
+      const reason = result.message || `HTTP ${response.status}`;
+      console.error('Web3Forms error:', response.status, result);
+      return say(`Could not send: ${reason}`, `تعذّر الإرسال: ${reason}`);
+    }
     form.reset();
     say('Thank you, your message was sent.', 'شكراً، تم إرسال رسالتك.');
   } catch (e) {
-    say('Could not send. Please try again.', 'تعذّر الإرسال. حاول مرة أخرى.');
+    console.error('Network error:', e);
+    say(`Could not send (network problem: ${e.message}). Please try again.`, `تعذّر الإرسال (مشكلة في الاتصال). حاول مرة أخرى.`);
   } finally {
     button.disabled = false;
   }
