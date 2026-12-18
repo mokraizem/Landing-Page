@@ -45,7 +45,7 @@ window.addEventListener("resize",updateBackToTop);
 updateBackToTop();
 backToTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
 
-const form=document.getElementById("form");
+if(document.getElementById("form")){\nconst form=document.getElementById("form");
 const status=document.getElementById("status");
 const attachment=document.getElementById("attachment");
 const fileName=document.getElementById("file-name");
@@ -91,7 +91,7 @@ form.addEventListener("submit",async event=>{
   }finally{submitButton.disabled=false}
 });
 
-if("IntersectionObserver"in window){
+}\n\nif("IntersectionObserver"in window){
   const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
     if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target)}
   }),{threshold:.08});
