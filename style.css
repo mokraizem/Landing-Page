@@ -230,3 +230,69 @@ html[lang=ar] .contact-form select{background-position:17px 50%,12px 50%}
   .main-nav a{font-size:9px}
   .tool-button{min-width:28px;height:28px}
 }
+
+/* Accessible theme-aware action buttons */
+:root{
+  --action-bg:#26352c;
+  --action-text:#fffdf6;
+  --action-hover:#405747;
+  --action-border:#26352c;
+  --action-active-text:#fffdf6;
+  --floating-text:#263126;
+}
+:root[data-theme=dark]{
+  --action-bg:#c3d77b;
+  --action-text:#19231b;
+  --action-hover:#d2e58f;
+  --action-border:#c3d77b;
+  --action-active-text:#19231b;
+  --floating-text:#19231b;
+}
+.button-dark{background:var(--action-bg);color:var(--action-text);border-color:var(--action-border)}
+.button-dark:hover{background:var(--action-hover);color:var(--action-text)}
+.filter.active,.filter:hover{background:var(--action-bg);border-color:var(--action-border);color:var(--action-active-text)}
+.button-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+.button-outline:hover{background:var(--card);border-color:var(--accent);color:var(--ink)}
+.back-to-top{color:var(--floating-text)}
+:root[data-theme=dark] .tool-button{background:#ffffff0b;color:#f3f0e8;border-color:#718176}
+:root[data-theme=dark] .tool-button:hover{background:#ffffff1c;border-color:#a6b5a9}
+:root:not([data-theme=dark]) .tool-button{background:#ffffff0b;color:#f4f2e9;border-color:#ffffff45}
+:root:not([data-theme=dark]) .tool-button:hover{background:#ffffff1b;border-color:#ffffff80}
+
+/* Footer: centered, clear hierarchy, no competing text */
+.site-footer{padding:16px 20px;background:#202b24}
+.footer-content{max-width:1050px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center}
+.footer-copy{order:3;white-space:normal;font-size:8px;line-height:1.5;letter-spacing:.06em;color:#a9b0a7}
+.footer-name{order:1;font-size:11px;line-height:1.4;letter-spacing:.02em;color:#f4f2e9;font-weight:600}
+.creator{order:2;display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap;font-size:10px;line-height:1.5}
+.creator .creator-contact{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#d7ddd5;white-space:nowrap;font-size:10px}
+.creator .creator-contact:hover{color:#fff}
+.creator .creator-contact svg{width:13px;height:13px;flex:0 0 13px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:650px){
+  .site-footer{padding:16px 14px}
+  .footer-content{gap:8px}
+  .footer-name{font-size:11px}
+  .creator{width:100%;display:flex;flex-direction:column;gap:7px}
+  .creator .creator-contact{font-size:10px;max-width:100%;overflow-wrap:anywhere}
+  .footer-copy{font-size:8px}
+  .site-header{padding-inline:12px}
+  .main-nav{gap:clamp(7px,2.1vw,12px)}
+  .main-nav a{font-size:clamp(8px,2.45vw,10px)}
+  .hero-actions{flex-wrap:wrap;gap:18px}
+  .hero-visual{min-height:250px}
+  .section-heading>p{max-width:none}
+  .menu-filters{flex-wrap:wrap}
+  .filter{padding:9px 12px}
+  .moments-photos{height:280px}
+  .contact-form{width:100%;min-width:0}
+  .contact-form label,.contact-form input,.contact-form textarea,.contact-form select{min-width:0}
+  .back-to-top{right:14px;bottom:22px;width:43px;height:43px}
+}
+@media(max-width:380px){
+  .brand{gap:6px;font-size:10px}
+  .brand-mark{width:28px;height:28px}
+  .main-nav{gap:6px}
+  .main-nav a{font-size:8px}
+  .tool-button{min-width:28px;height:28px;padding:0 6px}
+  .hero h1{font-size:clamp(42px,12vw,54px)}
+}
